@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هلو كافيه | Hello Cafe — قهوة مختصة، حلى ومخبوزات في الخرج</title>
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- خطوط عربية فاخرة: Amiri للعناوين التحريرية و Tajawal للنصوص الواضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- إعدادات الهوية البصرية والألوان الدافئة للقهوة والمخبوزات -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#1C110A',
+                        espressoSoft: '#2D1C12',
+                        cream: '#FAF6F0',
+                        creamCard: '#FFFDF9',
+                        caramel: '#A66E38',
+                        caramelDark: '#875526',
+                        goldAccent: '#D4A359',
+                        sandLatte: '#EFE6D8',
+                        roastInk: '#24170F',
+                    },
+                    fontFamily: {
+                        editorial: ['Amiri', 'serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        cafe: '0 20px 45px -15px rgba(28, 17, 10, 0.14)',
+                        goldGlow: '0 12px 28px -6px rgba(212, 163, 89, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #24170F;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-editorial {
+            font-family: 'Amiri', serif;
+        }
+
+        .glass-nav {
+            background: rgba(250, 246, 240, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(166, 110, 56, 0.2);
+        }
+
+        .bg-espresso-rich {
+            background: radial-gradient(circle at top right, #362115 0%, #1C110A 65%, #120A05 100%);
+        }
+
+        .text-caramel-gold {
+            background: linear-gradient(135deg, #D4A359 0%, #A66E38 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-caramel {
+            background: linear-gradient(135deg, #D4A359 0%, #A66E38 100%);
+            transition: all 0.25s ease;
+        }
+
+        .btn-caramel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(166, 110, 56, 0.45);
+        }
+
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #2D1C12 0%, #5C3A1E 55%, #875526 100%);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .group:hover .photo-frame img {
+            transform: scale(1.05);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-gentle-float {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A66E38;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-goldAccent/30 selection:text-espresso">
+
+    <!-- الشريط العلوي الإعلاني -->
+    <div class="bg-espresso text-cream text-xs sm:text-sm py-2.5 px-4 border-b border-goldAccent/25">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
+                <span>هلو كافيه (Hello Cafe) • الخرج، حي الريان، شارع 17</span>
+            </div>
+            <div class="flex items-center gap-4 text-goldAccent font-medium">
+                <span>مفتوح يومياً • الجمعة من 12:30 ظهراً حتى 1:00 ص</span>
+                <a href="#booking" class="underline hover:text-white transition">احجز جلستك أو ضيافتك ←</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر الثابت -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso flex items-center justify-center border border-goldAccent/50 shadow-md">
+                        <svg class="w-6 h-6 text-goldAccent" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 14H25V20C25 24.4183 21.4183 28 17 28H16C11.5817 28 8 24.4183 8 20V14Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M25 16H27.5C29.433 16 31 17.567 31 19.5C31 21.433 29.433 23 27.5 23H25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M13 8C13 9.5 14.5 10 14.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M18 7.5C18 9 19.5 9.5 19.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-editorial text-2xl font-bold text-espresso">هلو كافيه</span>
+                            <span class="text-xs uppercase tracking-[0.18em] text-caramel font-bold border-r border-caramel/30 pr-2">HELLO CAFE</span>
+                        </div>
+                        <p class="text-[11px] text-stone-600">قهوة مختصة • حلى ومخبوزات • الخرج</p>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-roastInk">
+                    <a href="#hero" class="hover:text-caramel transition">الرئيسية</a>
+                    <a href="#menu" class="hover:text-caramel transition">المنيو</a>
+                    <a href="#box-builder" class="hover:text-caramel transition">صمم بوكس القهوة والحلو</a>
+                    <a href="#booking" class="hover:text-caramel transition">حجز طاولة أو ضيافة</a>
+                    <a href="#location" class="hover:text-caramel transition">الموقع والأوقات</a>
+                </nav>
+
+                <!-- أزرار سريعة -->
+                <div class="flex items-center gap-3">
+                    <a href="#box-builder" class="relative p-3 rounded-2xl bg-sandLatte hover:bg-goldAccent/25 text-espresso transition border border-caramel/25" title="عدد الأصناف في البوكس">
+                        <i data-lucide="gift" class="w-5 h-5 text-caramelDark"></i>
+                        <span id="header-box-count" class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-caramel text-white text-xs font-bold flex items-center justify-center shadow">2</span>
+                    </a>
+
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-espresso text-cream text-sm font-bold hover:bg-espressoSoft transition shadow">
+                        <span>احجز الآن</span>
+                        <i data-lucide="coffee" class="w-4 h-4 text-goldAccent"></i>
+                    </a>
+
+                    <button id="mobile-toggle" class="lg:hidden p-2.5 rounded-xl bg-sandLatte text-espresso" aria-label="القائمة">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-caramel/20 px-4 py-4 space-y-2.5 shadow-xl">
+            <a href="#hero" class="block py-2 px-3 rounded-xl hover:bg-sandLatte font-bold text-espresso">الرئيسية</a>
+            <a href="#menu" class="block py-2 px-3 rounded-xl hover:bg-sandLatte font-bold text-espresso">المنيو</a>
+            <a href="#box-builder" class="block py-2 px-3 rounded-xl hover:bg-sandLatte font-bold text-espresso">صمم بوكس القهوة والحلو</a>
+            <a href="#booking" class="block py-2 px-3 rounded-xl hover:bg-sandLatte font-bold text-espresso">حجز طاولة أو ضيافة</a>
+            <a href="#location" class="block py-2 px-3 rounded-xl hover:bg-sandLatte font-bold text-espresso">الموقع والأوقات</a>
+        </div>
+    </header>
+
+    <!-- 1. القسم الرئيسي (Hero Section) -->
+    <section id="hero" class="relative pt-10 pb-20 lg:pt-14 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- النصوص والـ CTAs -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sandLatte border border-caramel/30 text-espresso text-xs sm:text-sm font-bold">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-caramel"></i>
+                        <span>تجربة القهوة المختصة والحلى الطازج في حي الريان — الخرج</span>
+                    </div>
+
+                    <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.22]">
+                        لحظات دافئة بين <span class="text-caramel-gold">القهوة المختصة</span> وحلى المخبز الطازج
+                    </h1>
+
+                    <p class="text-stone-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        في <strong>هلو كافيه (Hello Cafe)</strong> على شارع 17 بحي الريان في الخرج، نحضّر مشروبات الإسبريسو والتقطير بعناية، ونخبز الحلويات والمخبوزات اليومية لترافق جلساتك، سهراتك، وبوكسات ضيافتك.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-7 py-4 rounded-2xl btn-caramel text-white font-bold text-base shadow-goldGlow flex items-center justify-center gap-2">
+                            <span>استعرض المنيو</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#box-builder" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-espresso hover:bg-espressoSoft text-cream font-bold text-base transition flex items-center justify-center gap-2 shadow">
+                            <i data-lucide="gift" class="w-4 h-4 text-goldAccent"></i>
+                            <span>صمم بوكس القهوة والحلو</span>
+                        </a>
+                    </div>
+
+                    <!-- مؤشرات سريعة -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-caramel/20">
+                        <div class="p-3 rounded-2xl bg-creamCard border border-caramel/15">
+                            <p class="font-bold text-lg text-espresso">4.5 ★</p>
+                            <p class="text-xs text-stone-600 mt-0.5">+1,000 تقييم في الخرج</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-creamCard border border-caramel/15">
+                            <p class="font-bold text-lg text-caramelDark">طازج يومياً</p>
+                            <p class="text-xs text-stone-600 mt-0.5">مخبوزات وحلى مختار</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-creamCard border border-caramel/15">
+                            <p class="font-bold text-lg text-espresso">شارع 17</p>
+                            <p class="text-xs text-stone-600 mt-0.5">حي الريان، الخرج</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معرض صور القهوة والحلى الفاخر في الهيرو -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-12 gap-4 items-stretch">
+                        <!-- صورة رئيسية كبيرة: قهوة مختصة -->
+                        <div class="col-span-7 group rounded-[2rem] photo-frame h-72 sm:h-96 shadow-cafe border border-goldAccent/35">
+                            <img
+                                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+                                alt="كوب قهوة مختصة فاخر في هلو كافيه"
+                                onerror="handleImageFallback(this, 'coffee')"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/20 to-transparent flex flex-col justify-end p-5 text-cream">
+                                <span class="text-[11px] uppercase tracking-wider text-goldAccent font-bold">إسبريسو وتقطير مختص</span>
+                                <p class="font-editorial text-xl sm:text-2xl font-bold">تحميص متوازن وقوام مخملي</p>
+                            </div>
+                        </div>
+
+                        <!-- عمود جانبي بصورتين: حلى وكيك + كرواسون ومخبوزات -->
+                        <div class="col-span-5 flex flex-col gap-4">
+                            <div class="group rounded-[1.75rem] photo-frame h-36 sm:h-46 flex-1 shadow-cafe border border-goldAccent/30">
+                                <img
+                                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                                    alt="حلى شوكولاتة غني وكيك فاخر"
+                                    onerror="handleImageFallback(this, 'dessert')"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent flex items-end p-3.5 text-cream">
+                                    <span class="text-xs font-bold text-goldAccent">حلى وكيك فاخر</span>
+                                </div>
+                            </div>
+
+                            <div class="group rounded-[1.75rem] photo-frame h-36 sm:h-46 flex-1 shadow-cafe border border-goldAccent/30">
+                                <img
+                                    src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
+                                    alt="مخبوزات وكرواسون طازج للقهوة"
+                                    onerror="handleImageFallback(this, 'pastry')"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent flex items-end p-3.5 text-cream">
+                                    <span class="text-xs font-bold text-goldAccent">مخبوزات طازجة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة عائمة لتجربة الضيافة -->
+                    <div class="animate-gentle-float hidden sm:flex items-center gap-3 bg-creamCard/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-cafe border border-goldAccent/40 absolute -bottom-5 right-6">
+                        <div class="w-10 h-10 rounded-xl bg-espresso text-goldAccent flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-espresso">تنسيق مثالي للجلسات والضيافة</p>
+                            <p class="text-[11px] text-stone-600">خيارات حلى ومشروبات تناسب كل ذائقة</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. قسم المنيو التفاعلي المفلتر -->
+    <section id="menu" class="py-20 bg-sandLatte/65 border-y border-caramel/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramelDark">قائمة هلو كافيه</span>
+                    <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-espresso">قهوة مختصة وحلى يكمّل مزاجك</h2>
+                    <p class="text-stone-600 text-sm sm:text-base max-w-2xl">
+                        تصفح أصناف القهوة، الحلويات والمخبوزات، وبوكسات الضيافة مع إيحاءات النكهة ومستوى الحلاوة وإضافة أي صنف لبوكسك مباشرة.
+                    </p>
+                </div>
+
+                <!-- أزرار التصفية -->
+                <div id="menu-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="menu-tab active px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-espresso text-cream shadow transition">الكل</button>
+                    <button data-filter="coffee" class="menu-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-creamCard text-espresso hover:bg-goldAccent/20 border border-caramel/25 transition">قهوة مختصة</button>
+                    <button data-filter="dessert" class="menu-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-creamCard text-espresso hover:bg-goldAccent/20 border border-caramel/25 transition">حلى ومخبوزات</button>
+                    <button data-filter="box" class="menu-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-creamCard text-espresso hover:bg-goldAccent/20 border border-caramel/25 transition">بوكسات وضيافة</button>
+                </div>
+            </div>
+
+            <!-- شبكة أصناف المنيو -->
+            <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- تُبنى ديناميكياً عبر JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. مصمم بوكس القهوة والحلو التفاعلي -->
+    <section id="box-builder" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-espresso-rich text-cream rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-goldAccent/35 shadow-cafe">
+
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-cream/15">
+                    <div class="space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-goldAccent/20 text-goldAccent text-xs font-bold">تخصيص فوري • ضيافة وجمعات</span>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">صمم بوكس القهوة والحلو</h2>
+                        <p class="text-cream/80 text-sm sm:text-base max-w-2xl">
+                            اختر حجم البوكس، ثم أضف مشروبات أو محاصيل القهوة المختصة مع تشكيلة الحلى والمخبوزات لاحتساب السعر الإجمالي تلقائياً وإرسال الطلب عبر واتساب.
+                        </p>
+                    </div>
+                    <button onclick="resetBoxBuilder()" class="self-start lg:self-auto px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-goldAccent border border-goldAccent/30 transition">
+                        إعادة ضبط البوكس
+                    </button>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 pt-8">
+
+                    <!-- خطوات الاختيار على اليمين -->
+                    <div class="lg:col-span-7 space-y-7">
+
+                        <!-- الخطوة 1: حجم البوكس -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-base sm:text-lg text-goldAccent">1. اختر حجم البوكس:</h3>
+                            <div id="box-sizes-container" class="grid sm:grid-cols-3 gap-3">
+                                <!-- تُملأ عبر JS -->
+                            </div>
+                        </div>
+
+                        <!-- الخطوة 2: القهوة والمشروبات -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-base sm:text-lg text-goldAccent">2. أضف القهوة والمشروبات:</h3>
+                            <div id="box-drinks-container" class="grid sm:grid-cols-2 gap-3">
+                                <!-- تُملأ عبر JS -->
+                            </div>
+                        </div>
+
+                        <!-- الخطوة 3: الحلى والمخبوزات -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-base sm:text-lg text-goldAccent">3. أضف الحلى والمخبوزات:</h3>
+                            <div id="box-sweets-container" class="grid sm:grid-cols-2 gap-3">
+                                <!-- تُملأ عبر JS -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ملخص البوكس والسعر المباشر على اليسار -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-cream text-roastInk rounded-3xl p-6 sm:p-7 shadow-xl space-y-5 sticky top-24">
+                            <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+                                <div>
+                                    <span class="text-xs text-caramelDark font-bold">ملخص البوكس المخصص</span>
+                                    <h3 id="summary-box-title" class="font-editorial text-2xl font-bold text-espresso">بوكس جمعة (4–6 أشخاص)</h3>
+                                </div>
+                                <span id="summary-items-count" class="px-3 py-1 rounded-full bg-sandLatte text-espresso text-xs font-bold">2 أصناف</span>
+                            </div>
+
+                            <!-- قائمة الأصناف المختارة -->
+                            <div id="summary-items-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                                <!-- تُملأ عبر JS -->
+                            </div>
+
+                            <!-- ملاحظة للبوكس -->
+                            <div>
+                                <label for="box-note" class="block text-xs font-bold text-espresso mb-1.5">ملاحظة أو عبارة إهداء على البوكس (اختياري)</label>
+                                <input type="text" id="box-note" placeholder="مثال: قهوة بدون ثلج • عبارة ترحيب بالضيوف" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 focus:border-caramel focus:outline-none text-xs sm:text-sm">
+                            </div>
+
+                            <!-- حساب السعر -->
+                            <div class="border-t border-stone-200 pt-4 space-y-2 text-sm">
+                                <div class="flex justify-between text-stone-600">
+                                    <span>قاعدة حجم البوكس:</span>
+                                    <span id="summary-base-price" class="font-semibold">35 ر.س</span>
+                                </div>
+                                <div class="flex justify-between text-stone-600">
+                                    <span>قيمة الأصناف المختارة:</span>
+                                    <span id="summary-items-price" class="font-semibold">0 ر.س</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-3 border-t border-dashed border-stone-300">
+                                    <span class="font-bold text-base text-espresso">الإجمالي التقديري:</span>
+                                    <span id="summary-total-price" class="font-editorial text-3xl font-bold text-caramelDark">35 ر.س</span>
+                                </div>
+                            </div>
+
+                            <!-- زر إرسال الطلب عبر واتساب -->
+                            <button onclick="sendBoxOrderWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl btn-caramel text-white font-bold text-sm sm:text-base shadow-goldGlow flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>إرسال طلب البوكس عبر واتساب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. حجز طاولة أو طلب ضيافة + بيانات الموقع والأوقات -->
+    <section id="booking" class="py-20 bg-sandLatte/65 border-t border-caramel/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+                <!-- نموذج الحجز / الضيافة -->
+                <div class="lg:col-span-7 bg-creamCard rounded-[2.25rem] p-6 sm:p-10 shadow-cafe border border-caramel/25">
+                    <div class="space-y-2 mb-7">
+                        <span class="text-xs font-bold uppercase tracking-widest text-caramelDark">حجز سريع ومباشر</span>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-espresso">حجز طاولة أو طلب ضيافة</h2>
+                        <p class="text-stone-600 text-sm">
+                            احجز جلستك في هلو كافيه بحي الريان أو رتّب طلب ضيافة للمناسبات والاجتماعات، واحصل على بطاقة تأكيد فورية مع إرسال التفاصيل إلى رقم المقهى.
+                        </p>
+                    </div>
+
+                    <!-- تبديل نوع الطلب -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <button type="button" id="mode-table" onclick="setBookingMode('table')" class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-espresso text-cream shadow transition flex items-center justify-center gap-2">
+                            <i data-lucide="armchair" class="w-4 h-4 text-goldAccent"></i>
+                            <span>حجز طاولة في المقهى</span>
+                        </button>
+                        <button type="button" id="mode-hospitality" onclick="setBookingMode('hospitality')" class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sandLatte text-espresso border border-caramel/25 transition flex items-center justify-center gap-2">
+                            <i data-lucide="utensils" class="w-4 h-4 text-caramelDark"></i>
+                            <span>طلب ضيافة / مناسبة</span>
+                        </button>
+                    </div>
+
+                    <form id="cafe-booking-form" class="space-y-4">
+                        <input type="hidden" id="booking-type" value="حجز طاولة في المقهى">
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guest-name" class="block text-xs font-bold text-espresso mb-1.5">الاسم الكريم *</label>
+                                <input type="text" id="guest-name" required placeholder="مثال: فهد السبيعي" class="w-full px-4 py-3 rounded-2xl bg-cream border border-stone-200 focus:border-caramel focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="guest-phone" class="block text-xs font-bold text-espresso mb-1.5">رقم الجوال *</label>
+                                <input type="tel" id="guest-phone" required placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-2xl bg-cream border border-stone-200 focus:border-caramel focus:outline-none text-sm text-left" dir="ltr">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="guest-count" class="block text-xs font-bold text-espresso mb-1.5">عدد الضيوف / الأشخاص *</label>
+                                <input type="number" id="guest-count" min="1" max="150" value="4" required class="w-full px-4 py-3 rounded-2xl bg-cream border border-stone-200 focus:border-caramel focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="booking-date" class="block text-xs font-bold text-espresso mb-1.5">التاريخ المفضل *</label>
+                                <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-2xl bg-cream border border-stone-200 focus:border-caramel focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="booking-time" class="block text-xs font-bold text-espresso mb-1.5">الوقت المفضل *</label>
+                                <select id="booking-time" class="w-full px-4 py-3 rounded-2xl bg-cream border border-stone-200 focus:border-caramel focus:outline-none text-sm">
+                                    <option value="09:30 صباحاً">09:30 صباحاً</option>
+                                    <option value="12:30 ظهراً">12:30 ظهراً</option>
+                                    <option value="04:30 عصراً" selected>04:30 عصراً</option>
+                                    <option value="08:00 مساءً">08:00 مساءً</option>
+                                    <option value="10:30 مساءً">10:30 مساءً</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="booking-notes" class="block text-xs font-bold text-espresso mb-1.5">تفاصيل الجلسة أو الضيافة المطلوبة</label>
+                            <textarea id="booking-notes" rows="2" placeholder="مثال: جلسة هادئة أو ضيافة حلى وقهوة مختصة..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-stone-200 focus:border-caramel focus:outline-none text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl btn-caramel text-white font-bold text-base shadow-goldGlow flex items-center justify-center gap-2">
+                            <span>إصدار بطاقة التأكيد الفورية</span>
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- بطاقة التأكيد الفوري + موقع ومواعيد هلو كافيه -->
+                <div id="location" class="lg:col-span-5 space-y-6">
+
+                    <!-- بطاقة التأكيد الفورية (تظهر بعد إرسال النموذج) -->
+                    <div id="confirmation-card" class="hidden bg-espresso-rich text-cream rounded-[2rem] p-6 sm:p-8 border-2 border-goldAccent shadow-cafe space-y-4">
+                        <div class="flex items-center justify-between border-b border-cream/15 pb-3">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-goldAccent font-bold">بطاقة حجز فورية</span>
+                                <h3 class="font-editorial text-2xl font-bold text-white">تم تجهيز تفاصيل طلبك</h3>
+                            </div>
+                            <span id="conf-code" class="px-3 py-1 rounded-xl bg-goldAccent/20 text-goldAccent font-mono text-xs font-bold">HC-1000</span>
+                        </div>
+
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-cream/70">النوع:</span>
+                                <span id="conf-type" class="font-bold text-goldAccent"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream/70">الاسم:</span>
+                                <span id="conf-name" class="font-bold"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream/70">العدد:</span>
+                                <span id="conf-guests" class="font-bold"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream/70">الموعد:</span>
+                                <span id="conf-datetime" class="font-bold"></span>
+                            </div>
+                        </div>
+
+                        <a id="conf-wa-link" href="https://wa.me/966557556218" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl btn-caramel text-white font-bold text-sm flex items-center justify-center gap-2 shadow-goldGlow">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>تأكيد عبر واتساب (0557556218)</span>
+                        </a>
+                    </div>
+
+                    <!-- بطاقة العنوان وساعات العمل في الخرج -->
+                    <div class="bg-creamCard rounded-[2rem] p-6 sm:p-8 border border-caramel/25 shadow-cafe space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-sandLatte text-espresso flex items-center justify-center border border-caramel/25">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-caramelDark"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl font-bold text-espresso">هلو كافيه — الخرج</h3>
+                                <p class="text-xs text-stone-600">شارع 17، حي الريان، الخرج 16277</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-cream rounded-2xl p-4 border border-stone-200/80 space-y-2.5 text-xs sm:text-sm text-stone-700">
+                            <p class="font-bold text-espresso flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-caramelDark"></i>
+                                <span>ساعات العمل:</span>
+                            </p>
+                            <div class="flex justify-between border-b border-stone-100 pb-1.5">
+                                <span>الأحد – الأربعاء:</span>
+                                <span class="font-bold text-espresso">5:30 ص – 12:00 ص</span>
+                            </div>
+                            <div class="flex justify-between border-b border-stone-100 pb-1.5">
+                                <span>الخميس:</span>
+                                <span class="font-bold text-espresso">5:30 ص – 1:00 ص</span>
+                            </div>
+                            <div class="flex justify-between border-b border-stone-100 pb-1.5">
+                                <span>الجمعة:</span>
+                                <span class="font-bold text-caramelDark">12:30 ظ – 1:00 ص</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>السبت:</span>
+                                <span class="font-bold text-espresso">9:00 ص – 1:00 ص</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="https://www.google.com/maps/search/?api=1&query=شارع+17+الريان+الخرج+hello+cafe" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-espresso hover:bg-espressoSoft text-cream font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i data-lucide="navigation" class="w-4 h-4 text-goldAccent"></i>
+                                <span>خرائط جوجل</span>
+                            </a>
+                            <a href="https://wa.me/966557556218" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-2xl bg-sandLatte hover:bg-goldAccent/25 text-espresso border border-caramel/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i data-lucide="phone" class="w-4 h-4 text-caramelDark"></i>
+                                <span dir="ltr">0557556218</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. الفوتر (Footer) -->
+    <footer class="bg-espresso text-cream pt-14 pb-9 border-t border-goldAccent/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-cream/15">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="font-editorial text-3xl font-bold text-goldAccent">هلو كافيه</span>
+                        <span class="text-xs uppercase tracking-[0.2em] text-cream/70">HELLO CAFE</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cream/75 leading-relaxed">
+                        وجهة القهوة المختصة والحلى والمخبوزات في حي الريان بالخرج، نقدم مشروبات يومية محضرة بعناية وبوكسات ضيافة تناسب مناسباتكم.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-goldAccent text-sm">العنوان والتواصل</h4>
+                    <p class="text-xs sm:text-sm text-cream/80">الخرج، حي الريان، شارع 17، الخرج 16277</p>
+                    <p class="text-xs sm:text-sm text-cream/80">الجوال / واتساب: <span dir="ltr" class="font-bold text-goldAccent">0557556218</span></p>
+                    <p class="text-xs sm:text-sm text-cream/80">الجمعة: من 12:30 ظهراً حتى 1:00 ص</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-goldAccent text-sm">روابط سريعة</h4>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-cream/80">
+                        <li><a href="#menu" class="hover:text-goldAccent transition">قائمة القهوة والحلى</a></li>
+                        <li><a href="#box-builder" class="hover:text-goldAccent transition">صمم بوكس القهوة والحلو</a></li>
+                        <li><a href="#booking" class="hover:text-goldAccent transition">حجز طاولة أو ضيافة</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ملاحظة تطويرية واضحة لتخصيص بيانات العميل الرسمية عند التسليم -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/65">
+                <p>© 2026 هلو كافيه (Hello Cafe) — الخرج. جميع الحقوق محفوظة.</p>
+                <p class="text-cream/60">ملاحظة للمطور: يمكن تحديث الأسعار والصور والبيانات الرسمية للمنشأة بسهولة عند التسليم النهائي للعميل.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- إشعار عائم بسيط -->
+    <div id="cafe-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-espresso text-cream border border-goldAccent/50 shadow-2xl text-xs sm:text-sm font-bold">
+        <i data-lucide="check-circle" class="w-4 h-4 text-goldAccent shrink-0"></i>
+        <span id="cafe-toast-text">تم التحديث</span>
+    </div>
+
+    <script>
+        // بيانات المنيو (قهوة مختصة، حلى ومخبوزات، بوكسات وضيافة)
+        const menuItems = [
+            {
+                id: 'spanish-latte',
+                category: 'coffee',
+                categoryName: 'قهوة مختصة',
+                title: 'سبانيش لاتيه هلو',
+                price: 21,
+                flavor: 'حليب مكثف متوازن • إيحاء كراميل ناعم',
+                sweetness: 'حلاوة متوسطة',
+                image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'coffee'
+            },
+            {
+                id: 'v60-pour',
+                category: 'coffee',
+                categoryName: 'قهوة مختصة',
+                title: 'قهوة مقطرة V60',
+                price: 19,
+                flavor: 'إيحاءات فاكهية وزهرية • قوام نقي',
+                sweetness: 'بدون سكر',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'coffee'
+            },
+            {
+                id: 'roasted-cortado',
+                category: 'coffee',
+                categoryName: 'قهوة مختصة',
+                title: 'كورتادو محمّص دافئ',
+                price: 17,
+                flavor: 'إسبريسو غني • حليب مبخر ناعم',
+                sweetness: 'حلاوة خفيفة جداً',
+                image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'coffee'
+            },
+            {
+                id: 'dark-fudge-cake',
+                category: 'dessert',
+                categoryName: 'حلى ومخبوزات',
+                title: 'كيك الشوكولاتة الداكنة',
+                price: 26,
+                flavor: 'كاكاو غني • صوص شوكولاتة مخملي',
+                sweetness: 'حلاوة متوازنة',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'dessert'
+            },
+            {
+                id: 'butter-croissant',
+                category: 'dessert',
+                categoryName: 'حلى ومخبوزات',
+                title: 'كرواسون زبدة فرنسي طازج',
+                price: 15,
+                flavor: 'طبقات مقرمشة • زبدة طازجة',
+                sweetness: 'خفيف ومخبوز يومياً',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'pastry'
+            },
+            {
+                id: 'caramel-tiramisu',
+                category: 'dessert',
+                categoryName: 'حلى ومخبوزات',
+                title: 'تيراميسو بالكراميل والقهوة',
+                price: 25,
+                flavor: 'كريمة ماسكاربوني • لمسة إسبريسو',
+                sweetness: 'حلاوة متوسطة',
+                image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'dessert'
+            },
+            {
+                id: 'gathering-box',
+                category: 'box',
+                categoryName: 'بوكسات وضيافة',
+                title: 'بوكس جمعة القهوة والحلى',
+                price: 145,
+                flavor: 'تشكيلة حلى ومخبوزات + مشروبات جاهزة',
+                sweetness: 'مناسب للجلسات والزيارات',
+                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'pastry'
+            },
+            {
+                id: 'hospitality-platter',
+                category: 'box',
+                categoryName: 'بوكسات وضيافة',
+                title: 'صينية ضيافة هلو الفاخرة',
+                price: 190,
+                flavor: 'حلى متنوع + مخبوزات مختارة للضيوف',
+                sweetness: 'تنسيق أنيق للمناسبات',
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80',
+                fallbackType: 'dessert'
+            }
+        ];
+
+        // خيارات مصمم البوكس
+        const boxSizes = [
+            { id: 'mini', name: 'بوكس شخصين', note: '2 - 3 أشخاص', basePrice: 20 },
+            { id: 'gathering', name: 'بوكس جمعة', note: '4 - 6 أشخاص', basePrice: 35 },
+            { id: 'majlis', name: 'بوكس ضيافة كبير', note: '8 - 12 شخص', basePrice: 55 }
+        ];
+
+        const boxDrinkOptions = [
+            { id: 'd-spanish', name: 'سبانيش لاتيه (4 أكواب)', price: 78 },
+            { id: 'd-v60', name: 'قهوة مقطرة V60 (4 أكواب)', price: 72 },
+            { id: 'd-cortado', name: 'كورتادو محمّص (6 أكواب)', price: 96 },
+            { id: 'd-beans', name: 'محصول قهوة مختصة 250 جم', price: 68 }
+        ];
+
+        const boxSweetOptions = [
+            { id: 's-fudge', name: 'قطع كيك شوكولاتة (6 قطع)', price: 85 },
+            { id: 's-croissant', name: 'تشكيلة كرواسون ومخبوزات (6 قطع)', price: 75 },
+            { id: 's-tiramisu', name: 'أكواب تيراميسو كراميل (6 قطع)', price: 90 },
+            { id: 's-mini-tart', name: 'تشكيلة حلى ضيافة متنوعة (12 قطعة)', price: 110 }
+        ];
+
+        // حالة البوكس المخصص
+        let selectedBoxSize = boxSizes[1];
+        let selectedBoxItems = [
+            { id: 'd-spanish', name: 'سبانيش لاتيه (4 أكواب)', price: 78, qty: 1 },
+            { id: 's-fudge', name: 'قطع كيك شوكولاتة (6 قطع)', price: 85, qty: 1 }
+        ];
+
+        // توليد صورة بديلة فنية نظيفة إذا تعذر تحميل صورة خارجية
+        function handleImageFallback(imgEl, kind) {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = 'true';
+
+            const label = kind === 'coffee'
+                ? 'Specialty Coffee • Hello Cafe'
+                : kind === 'pastry'
+                    ? 'Fresh Patisserie • Hello Cafe'
+                    : 'Artisan Dessert • Hello Cafe';
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1C110A"/>
+                        <stop offset="55%" stop-color="#5C3A1E"/>
+                        <stop offset="100%" stop-color="#A66E38"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#g)"/>
+                <circle cx="400" cy="230" r="110" fill="none" stroke="#D4A359" stroke-opacity="0.45" stroke-width="2"/>
+                <text x="400" y="235" text-anchor="middle" fill="#FAF6F0" font-family="sans-serif" font-size="28" font-weight="bold">Hello Cafe • هلو كافيه</text>
+                <text x="400" y="272" text-anchor="middle" fill="#D4A359" font-family="sans-serif" font-size="18">${label}</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderMenu('all');
+            renderBoxControls();
+            updateBoxSummary();
+            initDateDefault();
+            bindUIEvents();
+        });
+
+        // عرض أصناف المنيو
+        function renderMenu(filter) {
+            const grid = document.getElementById('menu-grid');
+            const items = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+
+            grid.innerHTML = items.map(item => `
+                <article class="group bg-creamCard rounded-3xl overflow-hidden border border-caramel/20 shadow-cafe flex flex-col justify-between transition hover:-translate-y-1">
+                    <div>
+                        <div class="photo-frame h-52">
+                            <img
+                                src="${item.image}"
+                                alt="${item.title}"
+                                onerror="handleImageFallback(this, '${item.fallbackType}')"
+                            >
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-espresso/85 text-goldAccent text-[11px] font-bold backdrop-blur-sm">
+                                ${item.categoryName}
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-editorial text-2xl font-bold text-espresso leading-snug">${item.title}</h3>
+                                <span class="font-editorial text-2xl font-bold text-caramelDark shrink-0">${item.price} <small class="text-xs font-sans">ر.س</small></span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-stone-600">${item.flavor}</p>
+                            <div class="pt-1">
+                                <span class="inline-block text-[11px] font-bold text-espresso bg-sandLatte px-2.5 py-1 rounded-lg">
+                                    ${item.sweetness}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex gap-2">
+                        <button onclick="addMenuItemToBox('${item.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-espresso hover:bg-espressoSoft text-cream text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4 text-goldAccent"></i>
+                            <span>أضف للبوكس</span>
+                        </button>
+                        <a href="#booking" onclick="prefillBookingNote('${item.title}')" class="py-2.5 px-3.5 rounded-xl bg-sandLatte hover:bg-goldAccent/25 text-espresso text-xs font-bold border border-caramel/25 transition flex items-center justify-center">
+                            طلب
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // إضافة صنف من المنيو إلى مصمم البوكس
+        function addMenuItemToBox(menuId) {
+            const menuItem = menuItems.find(m => m.id === menuId);
+            if (!menuItem) return;
+
+            const existing = selectedBoxItems.find(i => i.id === menuId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                selectedBoxItems.push({
+                    id: menuItem.id,
+                    name: menuItem.title,
+                    price: menuItem.price,
+                    qty: 1
+                });
+            }
+
+            updateBoxSummary();
+            showToast(`تمت إضافة "${menuItem.title}" إلى البوكس`);
+        }
+
+        // بناء خيارات مصمم البوكس
+        function renderBoxControls() {
+            const sizesEl = document.getElementById('box-sizes-container');
+            sizesEl.innerHTML = boxSizes.map(size => {
+                const active = selectedBoxSize.id === size.id;
+                return `
+                    <button type="button" onclick="selectBoxSize('${size.id}')" class="p-3.5 rounded-2xl border text-right transition ${active ? 'bg-goldAccent text-espresso border-goldAccent font-bold shadow-goldGlow' : 'bg-white/10 text-cream border-cream/15 hover:bg-white/15'}">
+                        <p class="text-sm font-bold">${size.name}</p>
+                        <p class="text-[11px] opacity-80 mt-0.5">${size.note}</p>
+                        <p class="text-xs font-bold mt-2">+ ${size.basePrice} ر.س</p>
+                    </button>
+                `;
+            }).join('');
+
+            const drinksEl = document.getElementById('box-drinks-container');
+            drinksEl.innerHTML = boxDrinkOptions.map(d => `
+                <button type="button" onclick="addCustomBoxOption('${d.id}', '${d.name}', ${d.price})" class="flex items-center justify-between p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-cream/15 text-right transition">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">${d.name}</p>
+                        <p class="text-xs text-goldAccent mt-0.5">${d.price} ر.س</p>
+                    </div>
+                    <span class="w-7 h-7 rounded-lg bg-goldAccent text-espresso font-bold flex items-center justify-center shrink-0">+</span>
+                </button>
+            `).join('');
+
+            const sweetsEl = document.getElementById('box-sweets-container');
+            sweetsEl.innerHTML = boxSweetOptions.map(s => `
+                <button type="button" onclick="addCustomBoxOption('${s.id}', '${s.name}', ${s.price})" class="flex items-center justify-between p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-cream/15 text-right transition">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">${s.name}</p>
+                        <p class="text-xs text-goldAccent mt-0.5">${s.price} ر.س</p>
+                    </div>
+                    <span class="w-7 h-7 rounded-lg bg-goldAccent text-espresso font-bold flex items-center justify-center shrink-0">+</span>
+                </button>
+            `).join('');
+        }
+
+        function selectBoxSize(sizeId) {
+            const found = boxSizes.find(s => s.id === sizeId);
+            if (!found) return;
+            selectedBoxSize = found;
+            renderBoxControls();
+            updateBoxSummary();
+        }
+
+        function addCustomBoxOption(id, name, price) {
+            const existing = selectedBoxItems.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                selectedBoxItems.push({ id, name, price, qty: 1 });
+            }
+            updateBoxSummary();
+            showToast(`تمت إضافة "${name}"`);
+        }
+
+        function changeBoxItemQty(id, delta) {
+            const item = selectedBoxItems.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                selectedBoxItems = selectedBoxItems.filter(i => i.id !== id);
+            }
+            updateBoxSummary();
+        }
+
+        function resetBoxBuilder() {
+            selectedBoxSize = boxSizes[1];
+            selectedBoxItems = [
+                { id: 'd-spanish', name: 'سبانيش لاتيه (4 أكواب)', price: 78, qty: 1 },
+                { id: 's-fudge', name: 'قطع كيك شوكولاتة (6 قطع)', price: 85, qty: 1 }
+            ];
+            document.getElementById('box-note').value = '';
+            renderBoxControls();
+            updateBoxSummary();
+            showToast('تمت إعادة ضبط البوكس');
+        }
+
+        // تحديث ملخص البوكس والأسعار المباشرة
+        function updateBoxSummary() {
+            const listEl = document.getElementById('summary-items-list');
+            const totalCount = selectedBoxItems.reduce((sum, item) => sum + item.qty, 0);
+            const itemsSum = selectedBoxItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const grandTotal = selectedBoxSize.basePrice + itemsSum;
+
+            document.getElementById('summary-box-title').textContent = `${selectedBoxSize.name} (${selectedBoxSize.note})`;
+            document.getElementById('summary-items-count').textContent = `${totalCount} أصناف`;
+            document.getElementById('header-box-count').textContent = totalCount;
+            document.getElementById('summary-base-price').textContent = `${selectedBoxSize.basePrice} ر.س`;
+            document.getElementById('summary-items-price').textContent = `${itemsSum} ر.س`;
+            document.getElementById('summary-total-price').textContent = `${grandTotal} ر.س`;
+
+            if (selectedBoxItems.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">اختر قهوة أو حلى لإضافته إلى البوكس.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = selectedBoxItems.map(item => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-stone-200/80">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-espresso truncate">${item.name}</p>
+                        <p class="text-[11px] text-stone-500">${item.price * item.qty} ر.س</p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="changeBoxItemQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-sandLatte text-espresso font-bold text-xs">-</button>
+                        <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                        <button type="button" onclick="changeBoxItemQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-espresso text-cream font-bold text-xs">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // إرسال طلب البوكس المخصص إلى واتساب هلو كافيه
+        function sendBoxOrderWhatsApp() {
+            const itemsSum = selectedBoxItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const grandTotal = selectedBoxSize.basePrice + itemsSum;
+            const note = document.getElementById('box-note').value.trim();
+
+            const lines = selectedBoxItems.map(i => `• ${i.name} × ${i.qty} (${i.price * i.qty} ر.س)`).join('\n');
+            const text = `مرحباً هلو كافيه (Hello Cafe - الخرج)، أرغب بطلب بوكس مخصص:\n\nالحجم: ${selectedBoxSize.name} (${selectedBoxSize.note})\n${lines || '• بدون أصناف إضافية'}\n${note ? `ملاحظة: ${note}\n` : ''}\nالإجمالي التقديري: ${grandTotal} ر.س`;
+
+            window.open(`https://wa.me/966557556218?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // تعبئة ملاحظة الحجز عند الضغط على طلب صنف
+        function prefillBookingNote(itemTitle) {
+            const notesInput = document.getElementById('booking-notes');
+            if (!notesInput.value.includes(itemTitle)) {
+                notesInput.value = notesInput.value ? `${notesInput.value}، ${itemTitle}` : `طلب صنف: ${itemTitle}`;
+            }
+        }
+
+        // تبديل وضع الحجز بين طاولة وضيافة
+        function setBookingMode(mode) {
+            const tableBtn = document.getElementById('mode-table');
+            const hospBtn = document.getElementById('mode-hospitality');
+            const typeInput = document.getElementById('booking-type');
+
+            if (mode === 'table') {
+                typeInput.value = 'حجز طاولة في المقهى';
+                tableBtn.className = 'py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-espresso text-cream shadow transition flex items-center justify-center gap-2';
+                hospBtn.className = 'py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sandLatte text-espresso border border-caramel/25 transition flex items-center justify-center gap-2';
+            } else {
+                typeInput.value = 'طلب ضيافة / مناسبة';
+                hospBtn.className = 'py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-espresso text-cream shadow transition flex items-center justify-center gap-2';
+                tableBtn.className = 'py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sandLatte text-espresso border border-caramel/25 transition flex items-center justify-center gap-2';
+            }
+        }
+
+        function initDateDefault() {
+            const dateEl = document.getElementById('booking-date');
+            const today = new Date().toISOString().split('T')[0];
+            dateEl.min = today;
+            dateEl.value = today;
+        }
+
+        function bindUIEvents() {
+            // فلاتر المنيو
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.menu-tab').forEach(b => {
+                        b.className = 'menu-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-creamCard text-espresso hover:bg-goldAccent/20 border border-caramel/25 transition';
+                    });
+                    btn.className = 'menu-tab active px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-espresso text-cream shadow transition';
+                    renderMenu(btn.dataset.filter);
+                });
+            });
+
+            // قائمة الجوال
+            document.getElementById('mobile-toggle').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            // نموذج الحجز وإصدار بطاقة التأكيد
+            document.getElementById('cafe-booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const type = document.getElementById('booking-type').value;
+                const name = document.getElementById('guest-name').value.trim();
+                const phone = document.getElementById('guest-phone').value.trim();
+                const guests = document.getElementById('guest-count').value;
+                const date = document.getElementById('booking-date').value;
+                const time = document.getElementById('booking-time').value;
+                const notes = document.getElementById('booking-notes').value.trim();
+
+                const code = `HC-${Math.floor(1000 + Math.random() * 9000)}`;
+                document.getElementById('conf-code').textContent = code;
+                document.getElementById('conf-type').textContent = type;
+                document.getElementById('conf-name').textContent = name;
+                document.getElementById('conf-guests').textContent = `${guests} أشخاص`;
+                document.getElementById('conf-datetime').textContent = `${date} • ${time}`;
+
+                const waMsg = `مرحباً هلو كافيه (Hello Cafe - الخرج)\nرقم الطلب: ${code}\nالنوع: ${type}\nالاسم: ${name}\nالجوال: ${phone}\nالعدد: ${guests}\nالتاريخ والوقت: ${date} - ${time}${notes ? `\nملاحظات: ${notes}` : ''}`;
+                document.getElementById('conf-wa-link').href = `https://wa.me/966557556218?text=${encodeURIComponent(waMsg)}`;
+
+                const card = document.getElementById('confirmation-card');
+                card.classList.remove('hidden');
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('تم تجهيز بطاقة التأكيد الفورية!');
+            });
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('cafe-toast');
+            document.getElementById('cafe-toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
